@@ -1,9 +1,7 @@
 import torch
 from torch import nn as nn
 from torch import optim as optim
-import torch.utils.data as data
 import math 
-#import copy
 
 class PositionalEncoding(nn.Module):
     def __init__(self, d_model, max_seq_length):

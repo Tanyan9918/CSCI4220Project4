@@ -1,11 +1,7 @@
-#import torch
 from torch import nn as nn
 from torch import optim as optim
-#import torch.utils.data as data
 from MultiHeadAttention import MultiHeadAttention
 from PositionWiseFeedForward import PositionWiseFeedForward
-#import math
-#import copy
 
 class DecoderLayer(nn.Module):
     def __init__(self, d_model, num_heads, d_ff, dropout):

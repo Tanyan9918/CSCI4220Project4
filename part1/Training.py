@@ -1,13 +1,7 @@
 import torch
 from torch import nn as nn
 from torch import optim as optim
-import torch.utils.data as data
-from EncoderLayer import EncoderLayer
-from DecoderLayer import DecoderLayer
-from PositionalEncoding import PositionalEncoding
 from Transformer import Transformer
-import math
-import copy
 
 class Training():
     def __init__(self, src_data, tgt_data, vocab_size):
@@ -17,7 +11,23 @@ class Training():
         self.src_vocab_size = vocab_size
         self.tgt_vocab_size = vocab_size
 
-        self.transformer = Transformer()
+        self.d_model = 128
+        self.num_heads = 4
+        self.num_layers = 2
+        self.d_ff = 512
+        self.max_seq_length = max(src_data.size(1), tgt_data.size(1))
+        self.dropout = 0.1
+
+        self.transformer = Transformer(
+            self.src_vocab_size,
+            self.tgt_vocab_size,
+            self.d_model,
+            self.num_heads,
+            self.num_layers,
+            self.d_ff,
+            self.max_seq_length,
+            self.dropout
+        )
 
 
     def trainer(self):

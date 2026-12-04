@@ -62,7 +62,7 @@ class CSVExtractor:
 
     def create_tensors(self, src_sequences, tgt_sequences):
         src_data = pad_sequence(
-            [torch.tenor(x) for x in src_sequences],
+            [torch.tensor(x) for x in src_sequences],
             batch_first = True,
             padding_value = 0
         )
@@ -97,4 +97,4 @@ class CSVExtractor:
 
         self.save_data(src_data, tgt_data)
 
-        return src_data, tgt_data
+        return src_data, tgt_data, len(self.vocab)

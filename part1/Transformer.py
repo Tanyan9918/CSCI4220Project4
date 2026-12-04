@@ -1,12 +1,9 @@
 import torch
 from torch import nn as nn
 from torch import optim as optim
-#import torch.utils.data as data
 from EncoderLayer import EncoderLayer
 from DecoderLayer import DecoderLayer
 from PositionalEncoding import PositionalEncoding
-#import math
-#import copy
 
 class Transformer(nn.Module):
     def __init__(self, src_vocab_size, tgt_vocab_size, d_model, num_heads, num_layers, d_ff, max_seq_length, dropout):

@@ -1,4 +1,4 @@
-# Fine-tuning GPT-2 Mini (CPU only)
+# Fine-tuning GPT-2 Mini
 
 ## Setup (Python 3.10+, internet needed for the first run)
     python -m venv .venv

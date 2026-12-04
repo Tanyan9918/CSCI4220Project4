@@ -44,6 +44,18 @@ class Training():
             optimizer.step()
             print(f"Epoch: {epoch+1}, Loss: {loss.item()}")
 
+        torch.save({
+            "model_state_dict": self.transformer.state_dict(),
+            "src_vocab_size": self.src_vocab_size,
+            "tgt_vocab_size": self.tgt_vocab_size,
+            "d_model": self.d_model,
+            "num_heads": self.num_heads,
+            "num_layers": self.num_layers,
+            "d_ff": self.d_ff,
+            "max_seq_length": self.max_seq_length,
+            "dropout": self.dropout
+        }, "transformer.pth")
+
 
     def evaluator(self):
         self.transformer.eval()

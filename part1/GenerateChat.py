@@ -67,7 +67,7 @@ class GenerateChat:
             if token in (0, 1, 2):
                 continue
 
-            words.append(self.reverse_vocab(token, "<UNK>"))
+            words.append(self.reverse_vocab.get(token, "<UNK>"))
 
         return " ".join(words)
 

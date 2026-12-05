@@ -79,7 +79,8 @@ class GenerateChat:
         with torch.no_grad():
             for _ in range(self.max_seq_length - 1):
                 output = self.transformer(src, tgt)
-                next_token = output[:, -1, :].argmax(dim = -1)
+                probabilities = torch.softmax(output[:, -1, :] / 0.8, dim=-1)
+                next_token = torch.multinomial(probabilities, num_samples=1).squeeze(-1)
 
                 if next_token.item() == 3:
                     break

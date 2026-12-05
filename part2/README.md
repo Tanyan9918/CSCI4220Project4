@@ -6,8 +6,8 @@
     pip install -r requirements.txt
 
 ## Run (put your CSV in this folder as data.csv)
-    python finetune.py data.csv --max-rows 200 --epochs 1    # quick test
-    python finetune.py data.csv                              # real run, 2 epochs
+    python finetune.py pokedex.csv --max-rows 200 --epochs 1    # quick test
+    python finetune.py pokedex.csv                              # real run, 2 epochs
     python compare.py --prompts "An opening like your data" "Another one"
     python app.py
 
